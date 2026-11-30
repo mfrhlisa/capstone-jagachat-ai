@@ -34,8 +34,8 @@ Tautan yang sama juga tercatat di `demo/video-link.md`.
 
 1. **Unduh / Clone repositori lalu masuk ke folder proyek:**
    ```bash
-   git clone <URL-REPOSITORI-INI>
-   cd Tugas-Modul-14-Spada-Lisa
+   git clone https://github.com/mfrhlisa/capstone-jagachat-ai.git
+   cd capstone-jagachat-ai
    ```
 
 2. **Buat virtual environment & instal dependensi:**
