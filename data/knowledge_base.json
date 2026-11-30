@@ -1,0 +1,58 @@
+[
+  {
+    "id": "KB-01",
+    "judul": "Modus File APK Berkedok Undangan, Kurir, atau Surat Tilang",
+    "kategori_risiko": "Penipuan",
+    "sumber": "OJK & BSSN - Panduan Waspada Malware APK",
+    "ringkasan": "Pelaku mengirim file berekstensi .apk dengan nama seperti 'Undangan Pernikahan.apk', 'Cek Resi J&T.apk', atau 'Surat Tilang.apk'. Jika diinstal, aplikasi meminta izin baca SMS untuk mencuri kode OTP perbankan.",
+    "indikator_kunci": ["file .apk", "undangan nikah", "resi paket", "surat tilang", "ekstensi apk", "klik lampiran"]
+  },
+  {
+    "id": "KB-02",
+    "judul": "Modus Customer Service Bank / E-Wallet Palsu (Phishing OTP & PIN)",
+    "kategori_risiko": "Penipuan",
+    "sumber": "Bank Indonesia & OJK - Edukasi Keamanan Transaksi Digital",
+    "ringkasan": "Pelaku mengaku sebagai pihak bank, DANA, OVO, GoPay, atau Shopee, mengklaim akun terblokir atau ada perubahan tarif transfer, lalu meminta korban mengklik tautan palsu atau menyebutkan kode OTP, PIN, maupun CVV kartu.",
+    "indikator_kunci": ["kode otp", "pin", "cvv", "rekening diblokir", "perubahan tarif", "verifikasi akun", "link resmi palsu"]
+  },
+  {
+    "id": "KB-03",
+    "judul": "Modus Undian Hadiah & Bantuan Sosial Fiktif",
+    "kategori_risiko": "Penipuan",
+    "sumber": "Kominfo - Laporan Hoaks dan Penipuan Digital",
+    "ringkasan": "Pesan menyatakan penerima memenangkan hadiah undian atau menerima bansos/subsidi, lalu mengarahkan ke tautan tidak resmi atau meminta transfer biaya administrasi/pajak pemenang terlebih dahulu.",
+    "indikator_kunci": ["selamat anda menang", "undian berhadiah", "transfer biaya admin", "pajak pemenang", "klaim hadiah", "bansos"]
+  },
+  {
+    "id": "KB-04",
+    "judul": "Modus Tawaran Kerja Paruh Waktu / Tugas Like-Subscribe Berbayar",
+    "kategori_risiko": "Mencurigakan",
+    "sumber": "Satgas PASTI OJK - Modus Penipuan Task Scam",
+    "ringkasan": "Pelaku menawarkan komisi mudah hanya dengan like/follow/review. Awalnya korban diberi imbalan kecil, lalu diarahkan ke grup Telegram dan diminta menyetor deposit uang untuk membuka tugas bernilai lebih besar.",
+    "indikator_kunci": ["kerja paruh waktu", "komisi harian", "like subscribe", "gabung telegram", "deposit tugas", "penghasilan tambahan"]
+  },
+  {
+    "id": "KB-05",
+    "judul": "Modus Penipuan Mengaku Keluarga/Kenalan Baru Ganti Nomor",
+    "kategori_risiko": "Mencurigakan",
+    "sumber": "Kepolisian RI - Panduan Antisipasi Social Engineering",
+    "ringkasan": "Pengirim tak dikenal menyapa akrab dan mengaku sebagai saudara, teman lama, atau atasan yang baru ganti nomor, lalu mengarahkan percakapan ke permintaan pinjaman dana mendadak atau transfer darurat.",
+    "indikator_kunci": ["ganti nomor", "simpan nomor baru", "pinjam uang sebentar", "butuh dana darurat", "tolong transfer dulu"]
+  },
+  {
+    "id": "KB-06",
+    "judul": "Modus Tautan Pendek (Shortlink) & Domain Tiruan (Typosquatting)",
+    "kategori_risiko": "Mencurigakan",
+    "sumber": "BSSN - Identifikasi Tautan Phishing",
+    "ringkasan": "Penggunaan pemendek tautan seperti bit.ly, tinyurl, s.id, atau domain yang menyerupai instansi resmi (misal bri-info-update.xyz) dari pengirim tak dikenal patut dicurigai dan diverifikasi langsung melalui aplikasi/situs resmi.",
+    "indikator_kunci": ["bit.ly", "tinyurl", "shortlink", "domain .xyz", "klik link ini", "segera konfirmasi"]
+  },
+  {
+    "id": "KB-07",
+    "judul": "Pesan Normal / Komunikasi Wajar Sehari-hari & Bahasa Daerah",
+    "kategori_risiko": "Aman",
+    "sumber": "Pedoman Inklusi & Fairness Sistem Deteksi",
+    "ringkasan": "Pesan percakapan wajar seperti konfirmasi pertemuan, pertanyaan tugas kuliah, informasi pengiriman barang resmi tanpa tautan mencurigakan atau permintaan data rahasia (OTP/PIN/transfer), termasuk pesan dalam bahasa daerah atau gaya santai Indonesia.",
+    "indikator_kunci": ["konfirmasi jadwal", "diskusi wajar", "tanpa link asing", "tanpa permintaan otp", "tanpa permintaan transfer"]
+  }
+]

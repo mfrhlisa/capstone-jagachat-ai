@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JagaChat AI — Pengecek Pesan Penipuan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='6') }}" />
+</head>
+<body>
+  <main class="page-wrapper">
+    <section class="header-card">
+      <div style="display:inline-block; font-size:0.75rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; background:rgba(255,255,255,0.18); padding:4px 10px; border-radius:999px; margin-bottom:8px;">
+        JagaChat AI
+      </div>
+      <h1>Pengecek Pesan Penipuan</h1>
+      <p class="subtitle">
+        Periksa pesan WhatsApp atau SMS untuk mendeteksi indikasi hadiah palsu, pinjol ilegal,
+        penipuan kurir, maupun modus petugas bank.
+      </p>
+    </section>
+
+    <div class="privacy-banner" role="note">
+      <strong>Catatan privasi:</strong> Jangan masukkan data pribadi asli seperti kode OTP, PIN, nomor rekening, atau KTP.
+    </div>
+
+    <section class="criteria-grid" aria-label="Keterangan kategori hasil">
+      <div class="criteria-card">
+        <div class="criteria-title"><span class="dot dot-red" aria-hidden="true"></span> PENIPUAN</div>
+        <p class="criteria-desc">Ciri kuat penipuan (OTP, link/APK palsu, transfer paksa).</p>
+      </div>
+      <div class="criteria-card">
+        <div class="criteria-title"><span class="dot dot-amber" aria-hidden="true"></span> MENCURIGAKAN</div>
+        <p class="criteria-desc">Ada kejanggalan, perlu cek lewat kanal resmi dulu.</p>
+      </div>
+      <div class="criteria-card">
+        <div class="criteria-title"><span class="dot dot-green" aria-hidden="true"></span> AMAN</div>
+        <p class="criteria-desc">Percakapan wajar tanpa indikasi penipuan.</p>
+      </div>
+    </section>
+
+    <form id="check-form" class="checker-form">
+      <div class="field-group">
+        <label for="model-select">Model AI</label>
+        <select id="model-select" name="model">
+          <option value="llama-3.3-70b-versatile" selected>Groq (llama-3.3-70b-versatile)</option>
+          <option value="openai/gpt-oss-120b">Groq (openai/gpt-oss-120b)</option>
+          <option value="openai/gpt-oss-20b">Groq (openai/gpt-oss-20b)</option>
+        </select>
+      </div>
+
+      <div class="field-group" role="group" aria-labelledby="preset-label">
+        <span class="field-label" id="preset-label">Contoh Pesan (klik untuk mencoba)</span>
+        <div class="preset-grid">
+          <button type="button" class="preset-btn" data-msg="Selamat! Nomor Anda menang undian Rp50 juta. Klik [LINK] untuk klaim hari ini.">
+            <span class="preset-title">Contoh Penipuan</span>
+            <span class="preset-desc">Selamat! Nomor Anda menang undian Rp50 juta. Klik [LINK] untuk klaim hari ini.</span>
+          </button>
+          <button type="button" class="preset-btn" data-msg="Pagi mas, ini nomor baru saya Budi. HP lama hilang, boleh pinjam dulu 500rb buat bayar bengkel? Nanti sore saya ganti.">
+            <span class="preset-title">Contoh Mencurigakan</span>
+            <span class="preset-desc">Pagi mas, ini nomor baru saya Budi. HP lama hilang, boleh pinjam dulu 500rb buat bayar bengkel? Nanti sore saya ganti.</span>
+          </button>
+          <button type="button" class="preset-btn" data-msg="Permisi kak, saya Rina dari kelompok 3. Mau tanya jadwal presentasi tugas akhir besok jadi jam 10 pagi di ruang 302?">
+            <span class="preset-title">Contoh Aman</span>
+            <span class="preset-desc">Permisi kak, saya Rina dari kelompok 3. Mau tanya jadwal presentasi tugas akhir besok jadi jam 10 pagi di ruang 302?</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="message-input">Isi pesan </label>
+        <textarea id="message-input" rows="4" placeholder="Tempel isi pesan di sini..." maxlength="2000" required></textarea>
+      </div>
+
+      <button type="submit" id="submit-btn" class="submit-btn">Periksa Pesan</button>
+    </form>
+
+    <section id="result-card" class="result-card hidden" aria-live="polite">
+      <div class="result-top">
+        <h2 id="result-category" class="result-category">PENIPUAN</h2>
+        <span id="result-model" class="result-model">Groq</span>
+      </div>
+      <hr class="result-divider" />
+
+      <div class="result-block">
+        <span class="result-label">MODUS</span>
+        <p id="result-modus" class="result-value">-</p>
+      </div>
+      <div class="result-block">
+        <span class="result-label">ALASAN</span>
+        <p id="result-reason" class="result-value">-</p>
+      </div>
+      <div class="result-block">
+        <span class="result-label">SARAN</span>
+        <p id="result-advice" class="result-value">-</p>
+      </div>
+
+      <details class="tech-details">
+        <summary>Detail Analisis Teknis (CoT, Tool Use, RAG & Token)</summary>
+        <div class="tech-body">
+          <p><strong>Skor Risiko:</strong> <span id="detail-score">-</span>/100</p>
+          <p><strong>Langkah Penalaran (CoT):</strong></p>
+          <ul id="detail-steps"></ul>
+          <p><strong>Temuan Alat & Referensi RAG:</strong> <span id="detail-tools">-</span></p>
+          <p><strong>Metrik:</strong> <span id="detail-meta">-</span></p>
+        </div>
+      </details>
+    </section>
+
+    <footer class="page-footer">
+      Hasil analisis bersifat alat bantu. Tetap verifikasi lewat kanal resmi sebelum mengambil tindakan.
+    </footer>
+  </main>
+
+  <script>
+    const form = document.getElementById("check-form");
+    const messageInput = document.getElementById("message-input");
+    const modelSelect = document.getElementById("model-select");
+    const submitBtn = document.getElementById("submit-btn");
+
+    const resultCard = document.getElementById("result-card");
+    const resultCategory = document.getElementById("result-category");
+    const resultModel = document.getElementById("result-model");
+    const resultModus = document.getElementById("result-modus");
+    const resultReason = document.getElementById("result-reason");
+    const resultAdvice = document.getElementById("result-advice");
+
+    const detailScore = document.getElementById("detail-score");
+    const detailSteps = document.getElementById("detail-steps");
+    const detailTools = document.getElementById("detail-tools");
+    const detailMeta = document.getElementById("detail-meta");
+
+    const KATEGORI_VALID = ["penipuan", "mencurigakan", "aman"];
+
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        messageInput.value = btn.dataset.msg;
+        messageInput.focus();
+      });
+    });
+
+    function renderResult(data) {
+      // Pastikan kelas CSS selalu valid, walau model AI mengembalikan kategori tak terduga
+      let cls = String(data.kategori || "").trim().toLowerCase();
+      if (!KATEGORI_VALID.includes(cls)) cls = "mencurigakan";
+
+      // Mulai ulang animasi kartu setiap kali ada hasil baru
+      resultCard.classList.add("hidden");
+      void resultCard.offsetWidth;
+
+      resultCard.className = `result-card border-${cls}`;
+      resultCategory.textContent = cls.toUpperCase();
+      resultCategory.className = `result-category text-${cls}`;
+
+      const usedModel = data.meta?.model || modelSelect.value;
+      resultModel.textContent = `Groq (${usedModel})`;
+
+      resultModus.textContent = data.modus || "-";
+      resultReason.textContent = data.ringkasan_alasan || "-";
+      resultAdvice.textContent = (data.saran_tindakan || []).join(" ") || "-";
+
+      detailScore.textContent = data.skor_risiko ?? "-";
+      detailSteps.innerHTML = "";
+      (data.analisis_langkah || []).forEach((step) => {
+        const li = document.createElement("li");
+        li.textContent = step;
+        detailSteps.appendChild(li);
+      });
+
+      const flags = [
+        ...((data.tool_findings?.url_dan_lampiran?.risk_flags) || []),
+        ...((data.tool_findings?.permintaan_sensitif?.sensitive_indicators) || []).map((x) =>
+          String(x).replace(/_/g, " ")
+        ),
+        ...((data.rag_references || []).map((r) => `${r.id}: ${r.judul}`)),
+      ];
+      if (data.tool_findings?.indikasi_prompt_injection) {
+        flags.unshift("Indikasi Prompt Injection terdeteksi");
+      }
+      detailTools.textContent = flags.length ? flags.join(" | ") : "Tidak ada indikator berbahaya";
+
+      const totalTokens = (data.meta?.prompt_tokens || 0) + (data.meta?.completion_tokens || 0);
+      detailMeta.textContent = `Latensi ${data.meta?.latensi_ms ?? 0} ms • ${totalTokens} token`;
+
+      resultCard.classList.remove("hidden");
+      resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = messageInput.value.trim();
+      if (!text) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Memeriksa pesan...";
+
+      try {
+        const res = await fetch("/api/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text, model: modelSelect.value }),
+        });
+
+        let data = {};
+        try { data = await res.json(); } catch { /* respons bukan JSON */ }
+
+        if (!res.ok) {
+          renderResult({
+            kategori: "Mencurigakan",
+            modus: "Kesalahan Server",
+            ringkasan_alasan: data.error || `Server mengembalikan kesalahan (${res.status}).`,
+            saran_tindakan: ["Periksa teks pesan Anda atau coba lagi beberapa saat."],
+          });
+        } else {
+          renderResult(data);
+        }
+      } catch {
+        renderResult({
+          kategori: "Mencurigakan",
+          modus: "Gangguan Koneksi",
+          ringkasan_alasan: "Tidak dapat terhubung ke server Python Flask.",
+          saran_tindakan: ["Pastikan server Flask sedang berjalan di port 5000."],
+        });
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Periksa Pesan";
+      }
+    });
+  </script>
+</body>
+</html>

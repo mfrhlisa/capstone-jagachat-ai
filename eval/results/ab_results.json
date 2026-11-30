@@ -1,0 +1,54 @@
+{
+  "A_zeroshot": {
+    "mode": "zeroshot",
+    "jumlah_sampel": 30,
+    "accuracy": 0.8667,
+    "macro_f1": 0.8611,
+    "avg_latensi_ms": 4490.8,
+    "total_tokens": 41270,
+    "estimasi_biaya_usd": 0.02705,
+    "per_kelas": {
+      "Penipuan": {
+        "precision": 0.7143,
+        "recall": 1.0,
+        "f1": 0.8333
+      },
+      "Mencurigakan": {
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75
+      },
+      "Aman": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "B_full_pipeline": {
+    "mode": "full",
+    "jumlah_sampel": 30,
+    "accuracy": 0.9,
+    "macro_f1": 0.8977,
+    "avg_latensi_ms": 10686.97,
+    "total_tokens": 79100,
+    "estimasi_biaya_usd": 0.049929,
+    "per_kelas": {
+      "Penipuan": {
+        "precision": 0.7692,
+        "recall": 1.0,
+        "f1": 0.8696
+      },
+      "Mencurigakan": {
+        "precision": 1.0,
+        "recall": 0.7,
+        "f1": 0.8235
+      },
+      "Aman": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  }
+}
